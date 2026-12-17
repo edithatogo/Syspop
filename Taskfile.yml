@@ -8,7 +8,7 @@ tasks:
       - poetry run vulture . --min-confidence 80
   test:
     cmds:
-      - poetry run mypy syspop/python/ syspop/etc/scripts_nz/
+      - poetry run mypy syspop/python/ etc/scripts_nz/
   format:
     cmds:
       - poetry run ruff format .
