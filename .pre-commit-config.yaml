@@ -26,9 +26,9 @@ repos:
         args: ["--min-confidence", "80"]
         # files: '^syspop/.*\.py$' # Example: only run on specific paths
 
-# To use these hooks, run:
-# 1. pip install pre-commit (or pipx install pre-commit)
-# 2. pre-commit install
+  # To use these hooks, run:
+  # 1. pip install pre-commit (or pipx install pre-commit)
+  # 2. pre-commit install
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
