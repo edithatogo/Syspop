@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "etc/archive/var_synpop/README.md",
+      "sha256": "af9db78a4e335c2c8111ebb60d83dd2110a245c467332c7711b02691f0d20c18"
+    },
+    {
+      "path": "etc/data/projection_data/nz/README.md",
+      "sha256": "82013f22318bf1d32d4addeb283005d13a122254f022de9724a93060456ebb69"
+    },
+    {
+      "path": "etc/llm-diary/README.md",
+      "sha256": "29ff25db38864059939900425f6825353fe3a0aa3cb711f03a89578bd2fccacb"
+    },
+    {
+      "path": "gemini.md",
+      "sha256": "cfc5f59235cd6725067e261203b1210aeb9cf7a58a059a6d340898fa17af6b79"
+    },
+    {
+      "path": "jules.md",
+      "sha256": "c5e0e12bb5bebd1f1bdf83b07930ef130a8a34d4d93bf77b6b3f030a3d6406b2"
+    }
+  ]
+}

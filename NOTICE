@@ -1,0 +1,19 @@
+Syspop (edithatogo/Syspop)
+Copyright 2026 edithatogo contributors
+
+This repository is an independently maintained, standalone project licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+Upstream Attribution
+--------------------
+This project originally diverged from the upstream Syspop repository:
+  https://github.com/jzanetti/Syspop
+  Primary upstream author: jzanetti
+
+Upstream jzanetti/Syspop did not publish a license file on GitHub at the time
+this NOTICE was added. The Apache License, Version 2.0 explicitly covers all
+new work authored in edithatogo/Syspop (including crates/syspop-core,
+crates/syspop-python, schemas/, conductor/, and CI/standards workflows).
+Untouched legacy files under syspop/python/ and syspop/r/ remain retained
+only during Stage A parity verification and are slated for retirement once
+parity with syspop-core is confirmed.

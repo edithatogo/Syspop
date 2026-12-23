@@ -371,7 +371,7 @@ def plot_location_timeseries_charts(output_dir: str, location_counts: dict[str, 
         close()
 
 
-def plot_location_occurence_charts_by_hour(
+def plot_location_occurrence_charts_by_hour(
     output_dir: str,
     location_counts: dict,
     hour: int,
@@ -412,7 +412,7 @@ def plot_location_occurence_charts_by_hour(
     close()
 
 
-def plot_average_occurence_charts(output_dir: str, data_counts: list[float], data_type: str):
+def plot_average_occurrence_charts(output_dir: str, data_counts: list[float], data_type: str):
     """
     Generates and saves a line plot showing the average number of people per
     location of a specific `data_type` over time (presumably hourly).

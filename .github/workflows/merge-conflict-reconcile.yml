@@ -4,8 +4,8 @@ on:
   # Direct PR events do not execute here; completed CI wakes the trusted observer.
   push:
     branches: ["main"]
-  workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ["MyPy Type Checking", "Offline AI security"]
+  workflow_run:  # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
+    workflows: ["ty Type Checking", "Rust maintenance", "Offline AI security"]
     types: [completed]
   workflow_dispatch:
   schedule:

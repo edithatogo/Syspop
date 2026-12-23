@@ -22,7 +22,7 @@ DIARY_CFG = {
     "worker": {
         "random_seeds": ["household", "travel", "company"],
         "household": {
-            "weight": 0.75,  # every 1.0 people, how many will do such an acitivity
+            "weight": 0.75,  # every 1.0 people, how many will do such an activity
             "time_ranges": [(0, 8), (15, 24)],
             "age_weight": None,
             "time_weight": {"0-5": 2.0, "5-6": 1.5, "20-23": 1.5},
