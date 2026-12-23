@@ -190,11 +190,23 @@ The R version of this package is under development:
 * Reload R env: Run `renv::restore()` to load the renv environment
 * Install R packages: Run `renv::install(c("x", "y", "z"))`
 
+## License and Attribution
+
+New work in `edithatogo/Syspop` (including `crates/syspop-core`,
+`crates/syspop-python`, `schemas/`, `conductor/`, and CI workflows) is
+licensed under the Apache License 2.0. See [LICENSE](LICENSE) and
+[NOTICE](NOTICE).
+
+This repository is detached and independently maintained, originally diverging
+from the upstream [SysPop repository][upstream] (primary author: `jzanetti`).
+Wiki links above reference historical upstream documentation.
+
 [img-travel]: etc/wiki_img/silverstream_travel.gif
 [img-reasons]: etc/wiki_img/241800.png
 [img-work]: etc/wiki_img/work_place.gif
+[upstream]: https://github.com/jzanetti/Syspop
 [wiki]: https://github.com/jzanetti/Syspop/wiki
-[issues]: https://github.com/jzanetti/Syspop/issues
+[issues]: https://github.com/edithatogo/Syspop/issues
 [wiki-input]: https://github.com/jzanetti/Syspop/wiki/Input-data
 [wiki-synpop]: https://github.com/jzanetti/Syspop/wiki/Synthetic-population
 [wiki-attrs]: https://github.com/jzanetti/Syspop/wiki/Some-basic-attributes-for-Syspop

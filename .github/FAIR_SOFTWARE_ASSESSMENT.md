@@ -8,8 +8,8 @@ This repository is a candidate for the optional
 
 * **Repository:** Public canonical source, release history, and support.
   Status: pending.
-* **License and rights:** Actual license grants and third-party code/data
-  rights. Status: pending.
+* **License and rights:** Apache-2.0 root `LICENSE` plus upstream `NOTICE`
+  crediting `jzanetti/Syspop`; legacy rights verification pending Stage B.
 * **Software registry:** Verify live registry entry and versioned identity.
   Status: pending.
 * **Citation:** Verify authorship and `CITATION.cff` / DOI accuracy.
