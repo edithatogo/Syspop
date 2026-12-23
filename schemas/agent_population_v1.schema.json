@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/edithatogo/Syspop/main/schemas/agent_population_v1.schema.json",
+  "title": "syspop.agent_population.v1",
+  "description": "Manifest contract for spatially assigned synthetic agent populations emitted by syspop-core for kairos and downstream consumers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "epistemic_class",
+    "upstream_cohort_sha256",
+    "seed",
+    "agent_count",
+    "household_count",
+    "assigned_layers",
+    "output_sha256",
+    "public_promotion_hold",
+    "arrow_payload_path"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "epistemic_class": { "type": "string", "const": "modelled_scenario" },
+    "upstream_cohort_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "agent_count": { "type": "integer", "minimum": 1 },
+    "household_count": { "type": "integer", "minimum": 1 },
+    "assigned_layers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "base_pop",
+          "household",
+          "school",
+          "work",
+          "commute",
+          "shared_space",
+          "address"
+        ]
+      }
+    },
+    "output_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "public_promotion_hold": { "type": "boolean" },
+    "arrow_payload_path": { "type": "string", "minLength": 1 }
+  }
+}

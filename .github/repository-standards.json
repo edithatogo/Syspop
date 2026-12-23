@@ -1,0 +1,23 @@
+{
+  "schema_version": 3,
+  "repository": "edithatogo/Syspop",
+  "upstream": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "7fdc028fc3e12e399f9c59fcc263500595c1fc22",
+    "components": [
+      ".github/workflows/reusable-merge-conflict-reconcile.yml",
+      ".github/workflows/reusable-ai-sec-pipeline.yml",
+      ".github/workflows/privacy-secrets.yml",
+      ".github/workflows/fair-software.yml"
+    ],
+    "planned_components": [
+      ".github/workflows/rust-audit.yml"
+    ]
+  },
+  "dependency_provider": "renovate",
+  "automatic_merge": false,
+  "research_data_upload": false,
+  "paid_compute": false,
+  "new_credentials": false,
+  "retirement_policy": "two_stage_upstream_confirmed_only"
+}

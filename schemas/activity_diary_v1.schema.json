@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/edithatogo/Syspop/main/schemas/activity_diary_v1.schema.json",
+  "title": "syspop.activity_diary.v1",
+  "description": "Manifest contract for synthetic daily activity diaries emitted by syspop-core for kairos DES/ABM scheduling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "epistemic_class",
+    "upstream_population_sha256",
+    "seed",
+    "agent_count",
+    "time_step_minutes",
+    "horizon_hours",
+    "output_sha256",
+    "arrow_payload_path"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "epistemic_class": { "type": "string", "const": "modelled_scenario" },
+    "upstream_population_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "seed": { "type": "integer", "minimum": 0 },
+    "agent_count": { "type": "integer", "minimum": 1 },
+    "time_step_minutes": { "type": "integer", "minimum": 1 },
+    "horizon_hours": { "type": "number", "exclusiveMinimum": 0 },
+    "output_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "arrow_payload_path": { "type": "string", "minLength": 1 }
+  }
+}

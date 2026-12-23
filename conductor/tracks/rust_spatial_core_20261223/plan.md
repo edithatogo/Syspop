@@ -1,0 +1,15 @@
+# Plan: Rust-First Spatial Core (`syspop-core`)
+
+- [x] **Slice 1 — Conductor, Schemas & Standards Alignment:**
+  - [x] Add Conductor registry and `rust_spatial_core_20261223` (`spec.md` with MoSCoW + Mermaid, `plan.md`, `index.md`, `metadata.json`).
+  - [x] Add `schemas/agent_population_v1.schema.json` and `schemas/activity_diary_v1.schema.json` (JSON Schema 2020-12).
+  - [x] Add `.github/repository-standards.json` pinned to `7fdc028fc3e12e399f9c59fcc263500595c1fc22`.
+- [ ] **Slice 2 — `crates/syspop-core`:**
+  - [ ] Scaffold Cargo workspace with `crates/syspop-core` and wire `rust-audit.yml` in `.github/workflows/`.
+  - [ ] Implement `household`, `school`, `work`/`commute`, `shared_space`, `address`, and `diary` consuming `populate.cohort.v1`.
+- [ ] **Slice 3 — Thin Bindings & Stage A Parity:**
+  - [ ] Add thin `pyo3`/`maturin` Python bindings and optional `extendr` R bindings.
+  - [ ] Record passing Stage A parity receipts against legacy `syspop/python/*.py` and `syspop/r/*.R`.
+- [ ] **Slice 4 — Stage B Retirement & Environment Consolidation:**
+  - [ ] Retire duplicated Python/R solver logic after Stage A parity receipts pass.
+  - [ ] Consolidate `poetry`/`pixi`/`renv`/`env.yml` to `uv` + `Cargo.lock`.
