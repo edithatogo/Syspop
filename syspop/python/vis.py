@@ -1,6 +1,6 @@
 from collections import Counter
-from typing import Literal
 from os.path import join
+from typing import Literal
 
 from folium import Map as folium_map
 from folium import PolyLine as folium_polyline
@@ -363,7 +363,7 @@ def plot_location_timeseries_charts(output_dir: str, location_counts: dict[str, 
         people = list(proc_data.values())
 
         plot(hours, people, marker="o")  # Plot the data
-        xticks(range(0, max(hours)))  # Set the x-ticks to be hourly
+        xticks(range(max(hours)))  # Set the x-ticks to be hourly
         xlabel("Hour")  # Set x-axis label
         ylabel("Number of People")  # Set y-axis label
         title(f"Number of People by Hour \n {proc_loc}")  # Set title

@@ -122,14 +122,10 @@ if __name__ == "__main__":
                         min_lat1, max_lat1, min_lon1, max_lon1 = get_minmax_latlon(
                             proc_routes
                         )
-                        if min_lat1 < min_lat:
-                            min_lat = min_lat1
-                        if max_lat1 > max_lat:
-                            max_lat = max_lat1
-                        if min_lon1 < min_lon:
-                            min_lon = min_lon1
-                        if max_lon1 > max_lon:
-                            max_lon = max_lon1
+                        min_lat = min(min_lat, min_lat1)
+                        max_lat = max(max_lat, max_lat1)
+                        min_lon = min(min_lon, min_lon1)
+                        max_lon = max(max_lon, max_lon1)
 
                 all_data[proc_hr].append(proc_data[proc_hr]["routes"])
 

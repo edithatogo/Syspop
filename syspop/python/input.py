@@ -1,6 +1,6 @@
-from typing import Any
 from os.path import exists, join
 from pickle import load as pickle_load
+from typing import Any
 
 from numpy.random import choice
 from pandas import DataFrame, read_parquet

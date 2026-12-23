@@ -1,4 +1,3 @@
-from typing import Optional
 
 from llama_cpp import Llama, LogitsProcessorList
 from lmformatenforcer import CharacterLevelParser, JsonSchemaParser
@@ -29,9 +28,9 @@ def get_prompt(message: str, system_prompt: str = DEFAULT_SYSTEM_PROMPT) -> str:
 
 
 def llamacpp_with_character_level_parser(
-    llm: Llama, prompt: str, character_level_parser: Optional[CharacterLevelParser]
+    llm: Llama, prompt: str, character_level_parser: CharacterLevelParser | None
 ) -> str:
-    logits_processors: Optional[LogitsProcessorList] = None
+    logits_processors: LogitsProcessorList | None = None
     if character_level_parser:
         logits_processors = LogitsProcessorList(
             [build_llamacpp_logits_processor(llm, character_level_parser)]

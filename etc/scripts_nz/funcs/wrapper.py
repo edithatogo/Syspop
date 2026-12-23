@@ -15,7 +15,12 @@ from funcs.preproc import (
     _read_raw_income_data,
     _read_raw_travel_to_work,
 )
-from funcs.venue.venue import create_hospital, create_kindergarten, create_osm_space, create_school
+from funcs.venue.venue import (
+    create_hospital,
+    create_kindergarten,
+    create_osm_space,
+    create_school,
+)
 
 logger = getLogger()
 
