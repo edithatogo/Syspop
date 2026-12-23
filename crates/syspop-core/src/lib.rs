@@ -9,6 +9,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
+use tracing::debug;
 
 pub const SCHEMA_VERSION: u32 = 1;
 pub const EPISTEMIC_CLASS: &str = "modelled_scenario";
@@ -199,6 +200,11 @@ pub fn build_agent_population(
     }
 
     let output_sha256 = sha256_hex(&serde_json::to_vec(&agents)?);
+    debug!(
+        agent_count = agents.len(),
+        households = household_ids.len(),
+        "agent population built"
+    );
     let manifest = AgentPopulationManifest {
         schema_version: SCHEMA_VERSION,
         medallion_layer: SILVER_LAYER.to_string(),
@@ -270,6 +276,7 @@ pub fn build_activity_diary(
     }
 
     let output_sha256 = sha256_hex(&serde_json::to_vec(&slots)?);
+    debug!(slots = slots.len(), steps, "activity diary built");
     let manifest = ActivityDiaryManifest {
         schema_version: SCHEMA_VERSION,
         medallion_layer: SILVER_LAYER.to_string(),
@@ -383,6 +390,13 @@ pub fn project_graph(
         SILVER_LAYER
     };
     let graphrag_index_eligible = aggregate_only && !public_promotion_hold;
+    debug!(
+        nodes = nodes.len(),
+        edges = edges.len(),
+        medallion_layer,
+        graphrag_index_eligible,
+        "graph projection built"
+    );
 
     Ok(GraphProjectionResult {
         schema_version: SCHEMA_VERSION,
@@ -396,6 +410,69 @@ pub fn project_graph(
         graphrag_index_eligible,
         output_sha256,
     })
+}
+
+/// Export a deterministic W3C PROV-O JSON-LD provenance document for `projection`.
+pub fn export_provenance_jsonld(projection: &GraphProjectionResult) -> Result<String, SyspopError> {
+    let doc = serde_json::json!({
+        "@context": {
+            "prov": "http://www.w3.org/ns/prov#",
+            "syspop": "https://github.com/edithatogo/Syspop#"
+        },
+        "@id": format!("urn:sha256:{}", projection.output_sha256),
+        "@type": "prov:Entity",
+        "prov:wasDerivedFrom": {
+            "@id": format!("urn:sha256:{}", projection.upstream_population_sha256)
+        },
+        "syspop:schemaVersion": projection.schema_version,
+        "syspop:medallionLayer": projection.medallion_layer,
+        "syspop:epistemicClass": projection.epistemic_class,
+        "syspop:suppressedExcluded": projection.suppressed_excluded,
+        "syspop:publicPromotionHold": projection.public_promotion_hold,
+        "syspop:graphragIndexEligible": projection.graphrag_index_eligible
+    });
+    Ok(serde_json::to_string_pretty(&doc)?)
+}
+
+/// Build deterministic step-indexed aggregate occupancy edges excluding suppressed areas.
+///
+/// Never emits unit-record `agent:` IDs.
+pub fn project_time_varying_contact_graph(
+    diary: &[DiarySlot],
+    agents: &[SyntheticAgent],
+    suppressed_area_ids: &BTreeSet<String>,
+) -> Vec<(u32, GraphEdge)> {
+    let agent_area: BTreeMap<u64, &str> = agents
+        .iter()
+        .map(|a| (a.agent_id, a.area_id.as_str()))
+        .collect();
+    let mut counts: BTreeMap<(u32, String, String), f64> = BTreeMap::new();
+    for slot in diary {
+        let Some(&area_id) = agent_area.get(&slot.agent_id) else {
+            continue;
+        };
+        if suppressed_area_ids.contains(area_id) {
+            continue;
+        }
+        let src = format!("area:{area_id}");
+        *counts
+            .entry((slot.step, src, slot.location_id.clone()))
+            .or_insert(0.0) += 1.0;
+    }
+    counts
+        .into_iter()
+        .map(|((step, src, dst), weight)| {
+            (
+                step,
+                GraphEdge {
+                    src,
+                    dst,
+                    edge_type: "step_occupancy".into(),
+                    weight,
+                },
+            )
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -509,5 +586,40 @@ mod tests {
         .unwrap();
         assert!(!gp.graphrag_index_eligible);
         assert!(gp.public_promotion_hold);
+    }
+
+    #[test]
+    fn provenance_jsonld_emits_valid_prov_o_graph() {
+        let (input, fac) = sample_cohort(false);
+        let (agents, manifest) = build_agent_population(&input, &fac, 2, 7).unwrap();
+        let gp = project_graph(
+            &agents,
+            &manifest.output_sha256,
+            false,
+            true,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+        let raw = export_provenance_jsonld(&gp).unwrap();
+        let parsed: serde_json::Value = serde_json::from_str(&raw).unwrap();
+        assert_eq!(parsed["@context"]["prov"], "http://www.w3.org/ns/prov#");
+        assert_eq!(
+            parsed["prov:wasDerivedFrom"]["@id"],
+            format!("urn:sha256:{}", manifest.output_sha256)
+        );
+        assert_eq!(parsed["syspop:graphragIndexEligible"], true);
+    }
+
+    #[test]
+    fn time_varying_contact_graph_excludes_suppressed_areas() {
+        let (input, fac) = sample_cohort(false);
+        let (agents, manifest) = build_agent_population(&input, &fac, 2, 7).unwrap();
+        let (diary, _) =
+            build_activity_diary(&agents, &manifest.output_sha256, 7, 60, 3.0).unwrap();
+        let suppressed = BTreeSet::from(["SA2-2".to_string()]);
+        let edges = project_time_varying_contact_graph(&diary, &agents, &suppressed);
+        assert!(!edges.is_empty());
+        assert!(edges.iter().all(|(_, e)| !e.src.starts_with("agent:")));
+        assert!(edges.iter().all(|(_, e)| e.src != "area:SA2-2"));
     }
 }
