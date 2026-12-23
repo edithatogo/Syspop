@@ -27,7 +27,7 @@ folium = "*"
 seaborn = "*"
 geopandas = "*"
 ruff = "*"
-mypy = "*"
+ty = "*"
 bandit = "*"
 vulture = "*"
 poetry = "*" # For poetry commands if still needed, or manage scripts via pixi tasks
@@ -35,7 +35,7 @@ poetry = "*" # For poetry commands if still needed, or manage scripts via pixi t
 [tasks]
 lint = "ruff check . && bandit -r . && vulture . --min-confidence 80"
 format = "ruff format ."
-test = "mypy syspop/ etc/scripts_nz/"
+test = "ty check syspop/ etc/scripts_nz/"
 all = "pixi run format && pixi run lint && pixi run test"
 
 syspop = "python -m syspop.syspop create"

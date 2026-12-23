@@ -15,7 +15,7 @@ pixi run lint
 pixi run test
 ```
 
-The task named `test` runs static type checking with mypy; it does not establish simulation correctness. The lint task combines Ruff, Bandit, and Vulture. Record any findings and environment limitations. Inspect the [makefile](makefile) before using its environment targets: some clear environments or package caches. Do not run publication or upload targets as part of routine validation.
+The task named `test` runs static type checking with ty; it does not establish simulation correctness. The lint task combines Ruff, Bandit, and Vulture. Record any findings and environment limitations. Inspect the [makefile](makefile) before using its environment targets: some clear environments or package caches. Do not run publication or upload targets as part of routine validation.
 
 For synthesis changes, use small synthetic inputs, fixed seeds where applicable, and explicit expected aggregate constraints. Compare output schemas and population totals, and report numerical tolerances. Keep R dependency changes consistent with the existing R environment files and explain any changes to population assumptions.
 
