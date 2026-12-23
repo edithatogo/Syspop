@@ -5,13 +5,12 @@ extend-ignore-identifiers-re = [
     '^(?:heat_map|map|poly_line|tile_layer)_[0-9a-f]{32}$',
     '^CEN23_CNA_[0-9]+$',
     '^shared_space_datas$',
-    '^DIARY_AREA_MAPPING$',
-    '^DIARY_LOCATION_MAPING$',
-    '^MAPING$',
-    '^pertubate$',
-    '^perturbate$',
+    '^MAPING_DIARY_CFG_LLM_DIARY$',
+    '^pertubate_latlon$',
+    '^perturbate_routes$',
     '^perturbates$',
     '^Perturbates$',
+    '^numpy_arange$',
     '^arange$',
 ]
 extend-ignore-re = [
