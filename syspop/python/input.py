@@ -1,3 +1,4 @@
+from typing import Any
 from os.path import exists, join
 from pickle import load as pickle_load
 
@@ -30,7 +31,7 @@ def new_zealand(
         dict: A dictionary where keys are dataset names (e.g., "population_structure",
               "geography_hierarchy") and values are the loaded pandas DataFrames.
     """
-    nz_data: dict[str, DataFrame] = {}
+    nz_data: dict[str, Any] = {}
 
     nz_data["geography"] = {}
     for item in [
