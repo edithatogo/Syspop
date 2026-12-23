@@ -1,5 +1,3 @@
-
-
 version: 2.0
 population:
   population_structure: etc/data/open_data/population_structure_2023.csv
@@ -50,6 +48,3 @@ projection:
     population_by_ethnicity: etc/data/projection_data/nz/POPPR_ETH_010.csv
   business:
     labours: etc/data/projection_data/nz/POPPR_LAB_001.csv
-
-
-
