@@ -83,9 +83,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    S["Syspop (Silver: agent_population_v1 + activity_diary_v1)"] --> GP["graph_projection_v1 (nodes.parquet + edges.parquet + JSON-LD)"]
-    GP --> Q["Zero-Copy Queries (DuckDB / petgraph / Polars / RDFLib)"]
-    GP -->|"only Gold/Platinum, hold=false, no unit records"| GR["Read-Only Hybrid GraphRAG (align)"]
+    S["Syspop (Silver: agent_pop + diary)"] --> GP["graph_projection_v1"]
+    GP --> Q["Zero-Copy (DuckDB / petgraph / Polars)"]
+    GP -->|"Gold, hold=false, agg only"| GR["Hybrid GraphRAG (align)"]
 ```
 
 ## Frontier & Beyond-Frontier Roadmap (Reuse-First)
