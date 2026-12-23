@@ -1,4 +1,5 @@
 from collections import Counter
+from typing import Literal
 from os.path import join
 
 from folium import Map as folium_map
@@ -23,6 +24,7 @@ from matplotlib.pyplot import (
     ylim,
 )
 from numpy import arange as numpy_arange
+from numpy import poly1d as numpy_poly1d
 from numpy import polyfit as numpy_polyfit
 from pandas import DataFrame, merge
 from seaborn import histplot as sns_hisplot
@@ -32,7 +34,7 @@ def validate_vis_movement(
     val_dir: str,
     model_data: DataFrame,
     truth_data: DataFrame,
-    merge_method: str = "inner",  # left, inner
+    merge_method: Literal["left", "right", "outer", "inner", "cross"] = "inner",  # left, inner
     apply_factor: bool = False,
 ):
     """
@@ -90,7 +92,7 @@ def validate_vis_movement(
     colorbar()
     xlim(min_value - 1000, max_value + 1000)
     ylim(min_value - 1000, max_value + 1000)
-    clim([50, 450])
+    clim(50, 450)
     xlabel("SA2")
     ylabel("SA2")
     savefig(join(val_dir, "validation_work_commute_pop.png"), bbox_inches="tight")
@@ -109,7 +111,7 @@ def validate_vis_movement(
     colorbar()
     xlim(min_value - 1000, max_value + 1000)
     ylim(min_value - 1000, max_value + 1000)
-    clim([50, 450])
+    clim(50, 450)
     xlabel("SA2")
     ylabel("SA2")
     savefig(join(val_dir, "validation_work_commute_census.png"), bbox_inches="tight")
@@ -150,8 +152,10 @@ def validate_vis_plot(
         plot(err_data["model"], "r.", label="model", alpha=0.5)
         legend()
     title(data_title)
-    xlabel(x_label)
-    ylabel(y_label)
+    if x_label is not None:
+        xlabel(x_label)
+    if y_label is not None:
+        ylabel(y_label)
     savefig(join(output_dir, f"{output_filename}.png"), bbox_inches="tight")
     close()
 
@@ -230,12 +234,12 @@ def validate_vis_barh(
         if add_polyfit:
             # Fit a line to the truth values
             truth_fit = numpy_polyfit(y_pos, truth_values, 3)
-            truth_fit_fn = numpy_polyfit(truth_fit)
+            truth_fit_fn = numpy_poly1d(truth_fit)
             plot(truth_fit_fn(y_pos), y_pos, color="blue")
 
             # Fit a line to the model values
             model_fit = numpy_polyfit(y_pos, model_values, 3)
-            model_fit_fn = numpy_polyfit(model_fit)
+            model_fit_fn = numpy_poly1d(model_fit)
             plot(model_fit_fn(y_pos), y_pos, color="red")
 
     # Labeling

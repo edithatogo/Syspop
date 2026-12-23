@@ -3,7 +3,7 @@ from os.path import exists, join
 from pickle import load as pickle_load
 
 import matplotlib.pyplot as plt
-from numpy import NaN as numpy_nan
+from numpy import nan as numpy_nan
 from numpy import array
 
 

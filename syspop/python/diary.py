@@ -255,9 +255,7 @@ def create_diary(
         for j in output:
             all_diaries[j].append(output[j])
 
-    all_diaries = DataFrame.from_dict(all_diaries)
-
-    return all_diaries
+    return DataFrame.from_dict(all_diaries)
 
 
 def create_diary_single_person_llm(

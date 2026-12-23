@@ -233,7 +233,7 @@ def create(
     updated_agents = []
     updated_household_data = deepcopy(household_data)
     total_people = len(population_data)
-    for i, proc_agent in population_data.iterrows():
+    for i, (_, proc_agent) in enumerate(population_data.iterrows()):
 
         if i % 500.0 == 0:
             logger.info(
