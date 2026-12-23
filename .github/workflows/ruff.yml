@@ -35,6 +35,6 @@ jobs:
       - name: Install dependencies with UV (via Pixi)
         run: pixi install  # Pixi can be configured to use UV
       - name: Run Ruff
-        run: pixi run ruff check . --output-format=github
+        run: pixi run ruff check syspop/ --output-format=github
         # This ensures only ruff is run for this specific workflow, matching its original intent.
         # The `python_lint.yml` workflow will run all linters including ruff via `pixi run lint`.

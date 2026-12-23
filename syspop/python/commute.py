@@ -47,7 +47,7 @@ def assign_agent_to_commute(
         commute_dataset: DataFrame,
         agent: Series,
         commute_type: str = "work",
-        include_filters: dict = {}) -> Series:
+        include_filters: dict | None = None) -> Series:
     """
     Assigns a commute destination area and travel method to an agent.
 
@@ -79,8 +79,9 @@ def assign_agent_to_commute(
         Series: The input `agent` Series, updated with 'area_{commute_type}'
                 (int or None) and 'travel_method_{commute_type}' (str or None).
     """
-    for include_key in include_filters:
-        proc_filters = include_filters[include_key]
+    if include_filters is None:
+        include_filters = {}
+    for include_key, proc_filters in include_filters.items():
         for proc_filter in proc_filters:
             if agent[include_key] < proc_filter[0] or agent[include_key] > proc_filter[1]:
                 agent[f"area_{commute_type}"] = None

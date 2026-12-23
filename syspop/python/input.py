@@ -72,8 +72,8 @@ def new_zealand(
 
 def add_pseudo_hhd_ethnicity(
     household_composition_data: DataFrame,
-    ethnicities: list[str] = ["European", "Maori", "Pacific", "Asian", "MELAA"],
-    weights: list[float] = [0.6, 0.15, 0.1, 0.12, 0.03],
+    ethnicities: list[str] | None = None,
+    weights: list[float] | None = None,
 ) -> DataFrame:
     """
     Adds a pseudo 'ethnicity' column to a household composition DataFrame.
@@ -93,6 +93,10 @@ def add_pseudo_hhd_ethnicity(
     Returns:
         DataFrame: The input DataFrame with an added 'ethnicity' column.
     """
+    if ethnicities is None:
+        ethnicities = ["European", "Maori", "Pacific", "Asian", "MELAA"]
+    if weights is None:
+        weights = [0.6, 0.15, 0.1, 0.12, 0.03]
     household_composition_data["ethnicity"] = choice(
         ethnicities, size=len(household_composition_data), p=weights
     )

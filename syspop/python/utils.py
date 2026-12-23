@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from functools import reduce as functools_reduce
 from logging import INFO, Formatter, Logger, StreamHandler, basicConfig, getLogger
 from os.path import exists, join
+from tempfile import gettempdir
 
 from pandas import DataFrame
 from pandas import merge as pandas_merge
@@ -11,9 +12,9 @@ logger = getLogger()
 
 
 def setup_logging(
-    workdir: str = "/tmp",
+    workdir: str | None = None,
     log_type: str = "syspop",
-    start_utc: datetime = datetime.now(timezone.utc),
+    start_utc: datetime | None = None,
 ) -> Logger:
     """
     Sets up a basic logging configuration for the application.
@@ -40,6 +41,10 @@ def setup_logging(
     ch = StreamHandler()
     ch.setLevel(INFO)
     ch.setFormatter(formatter)
+    if workdir is None:
+        workdir = gettempdir()
+    if start_utc is None:
+        start_utc = datetime.now(timezone.utc)
     logger_path = join(workdir, f"{log_type}.{start_utc.strftime('%Y%m%d')}")
     basicConfig(filename=logger_path),
     logger = getLogger()
@@ -143,13 +148,13 @@ def select_place_with_contstrain(
                    is not in `constrain_options`.
     """
     if constrain_name not in places:
-        raise Exception(
+        raise ValueError(
             f"The constrain name: {constrain_name} is not in the place_data"
         )
 
     if constrain_priority not in constrain_options:
         if check_constrain_priority:
-            raise Exception(
+            raise ValueError(
                 f"The agent constrain priority {constrain_priority} ({constrain_name}) "
                 "is not part of the provided constrain_options"
             )

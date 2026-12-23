@@ -50,7 +50,7 @@ def place_agent_to_shared_space_based_on_area(
         shared_space_data: DataFrame,
         agent: Series,
         shared_space_type: str,
-        filter_keys: list = [],
+        filter_keys: list | None = None,
         name_key: str = "id",
         weight_key: str | None = None,
         shared_space_type_convert: dict | None = None) -> Series:
@@ -92,6 +92,8 @@ def place_agent_to_shared_space_based_on_area(
                 had no area assigned for this space type, the attribute remains unchanged
                 or is set based on previous assignments.
     """
+    if filter_keys is None:
+        filter_keys = []
     selected_space_id = None
 
     if agent[f"area_{shared_space_type}"] is not None:
@@ -241,8 +243,7 @@ def place_agent_to_shared_space_based_on_distance(
     Returns:
         Series: The updated agent Series with specific shared space IDs assigned.
     """
-    for proc_shared_space_name in shared_space_loc:
-        proc_shared_space_loc = shared_space_loc[proc_shared_space_name]
+    for proc_shared_space_name, proc_shared_space_loc in shared_space_loc.items():
         agent[proc_shared_space_name] = proc_shared_space_loc[
             proc_shared_space_loc["area"] == agent.area][proc_shared_space_name].values[0]
 
