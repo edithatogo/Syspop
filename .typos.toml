@@ -1,0 +1,23 @@
+# Keep the native file inventory intact (no file exclusions).
+# Match only exact Folium hex IDs, StatsNZ codes, and legacy identifiers.
+[default]
+extend-ignore-identifiers-re = [
+    '^(?:heat_map|map|poly_line|tile_layer)_[0-9a-f]{32}$',
+    '^CEN23_CNA_[0-9]+$',
+    '^shared_space_datas$',
+    '^DIARY_AREA_MAPPING$',
+    '^DIARY_LOCATION_MAPING$',
+    '^MAPING$',
+    '^pertubate$',
+    '^perturbate$',
+    '^perturbates$',
+    '^Perturbates$',
+    '^arange$',
+]
+extend-ignore-re = [
+    # Legacy prose/arg labels in archived scripts (untouched to preserve history).
+    'help="Perturbate the hourly data"',
+    'perturbate routes for smoother visualization',
+    'pertubation',
+    'wil\b',
+]

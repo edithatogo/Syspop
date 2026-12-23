@@ -506,7 +506,7 @@ mod tests {
                 capacity: 50,
             },
             Facility {
-                facility_id: "wrk-1".into(),
+                facility_id: "work-1".into(),
                 kind: "work".into(),
                 area_id: "SA2-2".into(),
                 capacity: 50,

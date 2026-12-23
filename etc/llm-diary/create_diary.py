@@ -96,7 +96,7 @@ def diary_wrapper(
                 proc_df = dict2df(proc_data)
                 success_index += 1
                 logger.info(
-                    f"Successefully finished {success_index} (Target: {scenarios}; Failure: {failure_index}) ..."
+                    f"Successfully finished {success_index} (Target: {scenarios}; Failure: {failure_index}) ..."
                 )
             except (ValueError, KeyError):
                 logger.info("Not able to decode data ...")

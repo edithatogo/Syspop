@@ -29,7 +29,7 @@ The number of people in different age and ethnicity groups
 | 4   | 4         | 3   |
 
 ### Immunisation Status:
-The percentage of people in different immunisation status, groupped by age and ethnicity
+The percentage of people in different immunisation status, grouped by age and ethnicity
 
 | Age | Ethnicity | Imms_status | Num  |
 |-----|-----------|-------------|------|
