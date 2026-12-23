@@ -7,15 +7,20 @@ fn input() -> CohortInput {
     CohortInput {
         upstream_cohort_sha256: "a".repeat(64), // Fixture identity, not a verified payload.
         public_promotion_hold: true,
-        strata: [("A", "child", 3), ("A", "adult", 1), ("B", "child", 1), ("B", "adult", 3)]
-            .into_iter()
-            .map(|(area, age, count)| CohortStratum {
-                stratum_id: format!("{area}-{age}"),
-                area_id: area.into(),
-                age_group: age.into(),
-                count,
-            })
-            .collect(),
+        strata: [
+            ("A", "child", 3),
+            ("A", "adult", 1),
+            ("B", "child", 1),
+            ("B", "adult", 3),
+        ]
+        .into_iter()
+        .map(|(area, age, count)| CohortStratum {
+            stratum_id: format!("{area}-{age}"),
+            area_id: area.into(),
+            age_group: age.into(),
+            count,
+        })
+        .collect(),
     }
 }
 
@@ -64,8 +69,7 @@ fn population_conserves_strata_and_unique_household_occupancy() {
     assert_eq!(households.len(), 4);
     assert!(households.values().all(|count| *count == 2));
     assert!(manifest.public_promotion_hold);
-    let (replay, replay_manifest) =
-        build_agent_population(&input(), &facilities(), 2, 42).unwrap();
+    let (replay, replay_manifest) = build_agent_population(&input(), &facilities(), 2, 42).unwrap();
     assert_eq!(agents, replay);
     assert_eq!(manifest.output_sha256, replay_manifest.output_sha256);
 }
@@ -81,8 +85,17 @@ fn capacity_limits_leave_excess_demand_unassigned() {
         0
     );
     assert_eq!(agents.iter().filter(|a| a.school_id.is_some()).count(), 1);
-    assert_eq!(agents.iter().filter(|a| a.workplace_id.is_some()).count(), 2);
-    assert_eq!(agents.iter().filter(|a| a.shared_space_id.is_some()).count(), 3);
+    assert_eq!(
+        agents.iter().filter(|a| a.workplace_id.is_some()).count(),
+        2
+    );
+    assert_eq!(
+        agents
+            .iter()
+            .filter(|a| a.shared_space_id.is_some())
+            .count(),
+        3
+    );
     assert!(agents
         .iter()
         .all(|a| a.school_id.is_none() || a.age_group == "child"));
@@ -94,7 +107,8 @@ fn capacity_limits_leave_excess_demand_unassigned() {
 #[test]
 fn diary_and_graph_retain_scenario_population_boundaries() {
     let (agents, manifest) = build_agent_population(&input(), &facilities(), 2, 42).unwrap();
-    let (slots, diary) = build_activity_diary(&agents, &manifest.output_sha256, 42, 60, 3.0).unwrap();
+    let (slots, diary) =
+        build_activity_diary(&agents, &manifest.output_sha256, 42, 60, 3.0).unwrap();
     assert_eq!(slots.len(), 24);
     assert_eq!(diary.upstream_population_sha256, manifest.output_sha256);
     let suppressed = BTreeSet::from(["B".into()]);
