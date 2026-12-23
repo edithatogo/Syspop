@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from logging import getLogger
 
 from pandas import DataFrame
@@ -85,7 +85,7 @@ def add_random_address(
                    where 'name' is the unique ID/name of the entity, and 'type' is
                    the `address_type`.
     """
-    start_time = datetime.utcnow()
+    start_time = datetime.now(timezone.utc)
 
     all_areas = list(base_pop["area"].unique())
 
@@ -122,7 +122,7 @@ def add_random_address(
 
     results_df["area"] = results_df["area"].astype(int)
 
-    end_time = datetime.utcnow()
+    end_time = datetime.now(timezone.utc)
 
     total_mins = round((end_time - start_time).total_seconds() / 60.0, 3)
     logger.info(f"Processing time (address): {total_mins}")

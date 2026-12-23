@@ -11,7 +11,7 @@ def project_work_data(
     workdir: str,
     input_cfg: dict,
     scenario="median",
-    all_years: None or list = [2023, 2028, 2033, 2038, 2043],
+    all_years: list[int] | None = [2023, 2028, 2033, 2038, 2043],
 ):
     """Projects work data based on a given scenario and reference year.
 

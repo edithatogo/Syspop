@@ -8,9 +8,9 @@ from funcs import AREAS_CONSISTENCY_CHECK
 
 def postproc(
     workdir: str,
-    data_list: list,
+    data_list: dict,
     scale: float = 1.0,
-    domains_cfg: dict or None = None,
+    domains_cfg: dict | None = None,
     pop=None,
 ):
     """

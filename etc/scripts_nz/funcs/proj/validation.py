@@ -3,8 +3,8 @@ from os.path import exists, join
 from pickle import load as pickle_load
 
 import matplotlib.pyplot as plt
-from numpy import NaN as numpy_nan
 from numpy import array
+from numpy import nan as numpy_nan
 
 
 def pop_validation(workdir: str, year_range: list = [2018, 2070]):
@@ -27,7 +27,7 @@ def pop_validation(workdir: str, year_range: list = [2018, 2070]):
 
     if not exists(vis_dir):
         makedirs(vis_dir)
-    all_data = {
+    all_data: dict = {
         "age": {},
         "gender": {"male": {}, "female": {}},
         "ethnicity": {

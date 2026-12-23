@@ -2,6 +2,7 @@ from copy import deepcopy
 
 from numpy import arctan2, cos, nan, radians, sin, sqrt
 from pandas import DataFrame, read_csv, read_excel
+from shapely.geometry import Point
 from shapely.wkt import loads as wkt_loads
 from yaml import safe_load
 
@@ -64,7 +65,7 @@ def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     return distance
 
 
-def get_central_point(wkt_string: str) -> wkt_loads:
+def get_central_point(wkt_string: str) -> Point:
     """
     Calculates the centroid of a geometry represented by a WKT (Well-Known Text) string.
 

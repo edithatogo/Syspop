@@ -194,7 +194,7 @@ def find_nearest_shared_space_from_household(
     totals_expected = coords1.shape[0] * n # number of household area * number of nearest points
     for i, indices in enumerate(nearest_indices):
         proc_names = []
-        for j, index in enumerate(indices):
+        for j, index in enumerate(indices.tolist()):
             proc_dis = distance_value[i, j]
             # SHARED_SPACE_NEAREST_DISTANCE_KM is in km, proc_dis is in decimal degrees.
             # Approximate conversion: 1 degree latitude ~ 111 km. Using 110 as a rough factor.
