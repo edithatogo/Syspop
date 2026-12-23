@@ -39,6 +39,8 @@ jobs:
           persist-credentials: false
           submodules: false
       - uses: edithatogo/repository-standards/.github/actions/universal-health@09f13b291c4d63d99d85e16ce08af853c4491ab9
+        with:
+          reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
 
   community-standards:
     runs-on: ubuntu-24.04

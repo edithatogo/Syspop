@@ -1,3 +1,5 @@
+# Pull request
+
 <!--
 Follow the repository's contribution guidance and existing checks.
 Keep responses proportionate; use "Not applicable" with a reason.
@@ -23,17 +25,17 @@ Identify failures, checks not run, and remaining limitations. -->
 
 ## Impact and risk
 
-<!-- Describe changes to population weights, schemas, behavior, or aggregate outputs.
+<!-- Describe changes to population weights, schemas, or aggregate outputs.
 State assumptions and data-access or privacy limitations. -->
 
 ## Documentation and follow-up
 
-<!-- Identify documentation, examples, or changelog updates, or explain why none apply.
-Record remaining work without claiming it is complete. -->
+<!-- Identify documentation, examples, or changelog updates, or explain why
+none apply. Record remaining work without claiming it is complete. -->
 
 ## Author checklist
 
 - [ ] I reviewed the diff and kept the change focused.
 - [ ] I provided validation evidence and disclosed incomplete checks.
-- [ ] I checked for unintended sensitive content and considered security/privacy.
+- [ ] I checked for unintended sensitive content and considered security.
 - [ ] I updated affected documentation or explained why no update is needed.
