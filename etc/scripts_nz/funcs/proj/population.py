@@ -99,7 +99,7 @@ def _eu_melaa_ratio(workdir: str):
 def project_pop_data(
     workdir: str,
     input_cfg: dict,
-    all_years: None or list = [2023, 2028, 2033, 2038, 2043],
+    all_years: list[int] | None = [2023, 2028, 2033, 2038, 2043],
 ):
     """
     Processes and projects population data by age, gender, and ethnicity.

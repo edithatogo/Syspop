@@ -27,7 +27,7 @@ def pop_validation(workdir: str, year_range: list = [2018, 2070]):
 
     if not exists(vis_dir):
         makedirs(vis_dir)
-    all_data = {
+    all_data: dict = {
         "age": {},
         "gender": {"male": {}, "female": {}},
         "ethnicity": {

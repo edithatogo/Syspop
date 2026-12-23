@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from logging import getLogger
 
 from pandas import DataFrame
@@ -34,7 +34,7 @@ def base_pop_wrapper(
                    The 'value' column is dropped.
     """
 
-    start_time = datetime.utcnow()
+    start_time = datetime.now(timezone.utc)
     if output_area_filter is not None:
         structure_data = structure_data[structure_data["area"].isin(output_area_filter)]
 
@@ -42,7 +42,7 @@ def base_pop_wrapper(
         df_repeated = structure_data.loc[structure_data.index.repeat(structure_data["value"].astype(int))]
         population = df_repeated.reset_index(drop=True).drop(columns=["value"])
 
-    end_time = datetime.utcnow()
+    end_time = datetime.now(timezone.utc)
     total_mins = round((end_time - start_time).total_seconds() / 60.0, 2)
 
     logger.info(f"Processing time (base population): {total_mins} minutes")

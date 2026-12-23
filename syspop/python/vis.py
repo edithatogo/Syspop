@@ -121,7 +121,7 @@ def validate_vis_plot(
     err_data: dict,
     data_title: str,
     output_filename: str,
-    x_label: str = None,
+    x_label: str | None = None,
     y_label: str | None = None,
     plot_ratio: bool = True,
 ):

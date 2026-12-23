@@ -1,6 +1,6 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import reduce as functools_reduce
-from logging import INFO, Formatter, StreamHandler, basicConfig, getLogger
+from logging import INFO, Formatter, Logger, StreamHandler, basicConfig, getLogger
 from os.path import exists, join
 
 from pandas import DataFrame
@@ -13,8 +13,8 @@ logger = getLogger()
 def setup_logging(
     workdir: str = "/tmp",
     log_type: str = "syspop",
-    start_utc: datetime = datetime.utcnow(),
-) -> getLogger:
+    start_utc: datetime = datetime.now(timezone.utc),
+) -> Logger:
     """
     Sets up a basic logging configuration for the application.
 
@@ -28,7 +28,7 @@ def setup_logging(
         log_type (str, optional): A prefix for the log file name.
             Defaults to "syspop".
         start_utc (datetime, optional): The UTC datetime used to timestamp the
-            log file name. Defaults to `datetime.utcnow()`.
+            log file name. Defaults to `datetime.now(timezone.utc)`.
 
     Returns:
         logging.Logger: The configured root logger instance.
