@@ -7,10 +7,10 @@ Numerous censuses and surveys exist, each originating from diverse temporal and 
 The first 50 iterations for creating synthetic population using the Variational Optimization
 
 <p align="center">
-    <img src="../../etc/wiki_img/var_examples/loss.gif?raw=true" alt="GIF Example1" width="40%">
-    <img src="../../etc/wiki_img/var_examples/census_comparisons.gif?raw=true" alt="Sample Image2" width="40%">
-    <img src="../../etc/wiki_img/var_examples/household_composition_survey_comparisons.gif?raw=true" alt="Sample Image3" width="40%">
-    <img src="../../etc/wiki_img/var_examples/imms_survey_comparisons.gif?raw=true" alt="Sample Image4" width="40%">
+    <img src="../../../wiki_img/var_examples/loss.gif?raw=true" alt="GIF Example1" width="40%">
+    <img src="../../../wiki_img/var_examples/census_comparisons.gif?raw=true" alt="Sample Image2" width="40%">
+    <img src="../../../wiki_img/var_examples/household_composition_survey_comparisons.gif?raw=true" alt="Sample Image3" width="40%">
+    <img src="../../../wiki_img/var_examples/imms_survey_comparisons.gif?raw=true" alt="Sample Image4" width="40%">
 </p>
 
 The following data are integrated using the Variational approach to create the synthetic population:
