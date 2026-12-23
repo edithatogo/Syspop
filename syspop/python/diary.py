@@ -1,7 +1,7 @@
 from collections import Counter as collections_counter
 from collections import Counter as collections_counter
 from copy import deepcopy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from logging import getLogger
 from os.path import join
 from typing import Optional
@@ -180,7 +180,7 @@ def create_diary(
     syspop_data: DataFrame,
     ncpu: int,
     print_log: bool,
-    activities_cfg: dict or None = None,
+    activities_cfg: dict | None = None,
     llm_diary_data: dict | None = None,
     use_llm_percentage_flag: bool = False,
 ) -> DataFrame:
@@ -216,7 +216,7 @@ def create_diary(
     if activities_cfg is None:
         activities_cfg = DIARY_CFG
 
-    all_diaries = {proc_hour: [] for proc_hour in range(24)}
+    all_diaries: dict[int | str, list] = {proc_hour: [] for proc_hour in range(24)}
     all_diaries["id"] = []
     total_people = len(syspop_data)
 
@@ -230,11 +230,11 @@ def create_diary(
                 )
 
         if llm_diary_data is None:
-            proc_activities = activities_cfg.get(
+            proc_activities = activities_cfg[
                 "worker"
                 if isinstance(proc_people["company"], str)
                 else "student" if isinstance(proc_people["school"], str) else "default"
-            )
+            ]
 
             proc_activities_updated = update_weight_by_age(
                 proc_activities, proc_people.age
@@ -255,9 +255,7 @@ def create_diary(
         for j in output:
             all_diaries[j].append(output[j])
 
-    all_diaries = DataFrame.from_dict(all_diaries)
-
-    return all_diaries
+    return DataFrame.from_dict(all_diaries)
 
 
 def create_diary_single_person_llm(
@@ -440,7 +438,7 @@ def map_loc_to_diary(output_dir: str):
         join(output_dir, "syspop_diaries_type.parquet")
     )
 
-    time_start = datetime.utcnow()
+    time_start = datetime.now(timezone.utc)
 
     def _match_person_diary(
         proc_people: DataFrame,
@@ -483,7 +481,7 @@ def map_loc_to_diary(output_dir: str):
         return proc_people
 
     diary_data = diary_type_data.apply(_match_person_diary, axis=1)
-    time_end = datetime.utcnow()
+    time_end = datetime.now(timezone.utc)
 
     logger.info(
         f"Completed within seconds: {(time_end - time_start).total_seconds()} ..."

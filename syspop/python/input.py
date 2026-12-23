@@ -1,3 +1,4 @@
+from typing import Any
 from os.path import exists, join
 from pickle import load as pickle_load
 
@@ -30,7 +31,7 @@ def new_zealand(
         dict: A dictionary where keys are dataset names (e.g., "population_structure",
               "geography_hierarchy") and values are the loaded pandas DataFrames.
     """
-    nz_data = {}
+    nz_data: dict[str, Any] = {}
 
     nz_data["geography"] = {}
     for item in [
@@ -71,8 +72,8 @@ def new_zealand(
 
 def add_pseudo_hhd_ethnicity(
     household_composition_data: DataFrame,
-    ethnicities: list = ["European", "Maori", "Pacific", "Asian", "MELAA"],
-    weights: list = [0.6, 0.15, 0.1, 0.12, 0.03],
+    ethnicities: list[str] = ["European", "Maori", "Pacific", "Asian", "MELAA"],
+    weights: list[float] = [0.6, 0.15, 0.1, 0.12, 0.03],
 ) -> DataFrame:
     """
     Adds a pseudo 'ethnicity' column to a household composition DataFrame.

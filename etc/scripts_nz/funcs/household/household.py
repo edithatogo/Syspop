@@ -1,5 +1,7 @@
 
 
+from pandas import DataFrame
+
 from funcs.preproc import _read_raw_household
 
 

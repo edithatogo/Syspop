@@ -114,11 +114,11 @@ def diary(
 def create(
     syn_areas,
     output_dir,
-    population: dict = None,
-    geography: dict = None,
-    household: dict = None,
-    work: dict = None,
-    commute: dict = None,
+    population: dict | None = None,
+    geography: dict | None = None,
+    household: dict | None = None,
+    work: dict | None = None,
+    commute: dict | None = None,
     education: dict | None = None,
     shared_space: dict | None = None,
 ):
@@ -159,6 +159,17 @@ def create(
         OSError: If the `output_dir` cannot be created.
         KeyError: If expected keys are missing from the input data dictionaries.
     """
+    if (
+        population is None
+        or geography is None
+        or household is None
+        or work is None
+        or commute is None
+        or education is None
+        or shared_space is None
+    ):
+        raise ValueError("All input data dictionaries are required.")
+
     if not exists(output_dir):
         makedirs(output_dir)
 
@@ -222,7 +233,7 @@ def create(
     updated_agents = []
     updated_household_data = deepcopy(household_data)
     total_people = len(population_data)
-    for i, proc_agent in population_data.iterrows():
+    for i, (_, proc_agent) in enumerate(population_data.iterrows()):
 
         if i % 500.0 == 0:
             logger.info(

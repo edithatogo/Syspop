@@ -40,7 +40,7 @@ def import_raw_data(workdir: str, input_cfg_path: str):
     if not exists(workdir):
         makedirs(workdir)
 
-    input_cfg = read_cfg(input_cfg)
+    input_cfg = read_cfg(input_cfg_path)
     # -----------------------------
     # Create population
     # -----------------------------
@@ -130,7 +130,8 @@ def produce_proj_data(
     project_pop_data(workdir, input_cfg, all_years=all_years)
     project_work_data(workdir, input_cfg, all_years=all_years)
     pop_validation(workdir)
-    project_copy_others(workdir, all_years)
+    if all_years is not None:
+        project_copy_others(workdir, all_years)
     print("Projection done ...")
 
 
