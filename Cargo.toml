@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/syspop-core"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/edithatogo/Syspop"
+rust-version = "1.82"
+
+[workspace.dependencies]
+rand = "0.9"
+rand_chacha = "0.9"
+schemars = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tracing = "0.1"

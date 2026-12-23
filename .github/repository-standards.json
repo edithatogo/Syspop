@@ -8,9 +8,7 @@
       ".github/workflows/reusable-merge-conflict-reconcile.yml",
       ".github/workflows/reusable-ai-sec-pipeline.yml",
       ".github/workflows/privacy-secrets.yml",
-      ".github/workflows/fair-software.yml"
-    ],
-    "planned_components": [
+      ".github/workflows/fair-software.yml",
       ".github/workflows/rust-audit.yml"
     ]
   },
