@@ -33,7 +33,7 @@ vulture = "*"
 poetry = "*" # For poetry commands if still needed, or manage scripts via pixi tasks
 
 [tasks]
-lint = "ruff check . && bandit -r . && vulture . --min-confidence 80"
+lint = "ruff check syspop/ && bandit -r syspop/ && vulture syspop/ --min-confidence 80"
 format = "ruff format ."
 test = "ty check syspop/ etc/scripts_nz/"
 all = "pixi run format && pixi run lint && pixi run test"

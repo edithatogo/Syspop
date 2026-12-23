@@ -31,16 +31,16 @@ def _get_updated_weight(target_value: int, target_weight: dict):
     if target_weight is None:
         return 1.0
 
-    for key in target_weight:
+    for key, weight in target_weight.items():
         start_target_weight, end_target_weight = map(int, key.split("-"))
         if start_target_weight <= target_value <= end_target_weight:
-            return target_weight[key]
+            return weight
     return 1.0
 
 
 def create_diary_single_person(
     ref_time: datetime = datetime(1970, 1, 1, 0),
-    time_var: numpy.ndarray | None = numpy_normal(0.0, 1.5, 100),
+    time_var: numpy.ndarray | None = None,
     activities: dict = DIARY_CFG["default"],
 ) -> dict:
     """
@@ -72,6 +72,8 @@ def create_diary_single_person(
     ref_time_end = ref_time + timedelta(hours=24)
 
     output = {}
+    if time_var is None:
+        time_var = numpy_normal(0.0, 1.5, 100)
     ref_time_proc = ref_time_start
     while ref_time_proc < ref_time_end:
         # Get all activities that can be chosen at this time
@@ -221,9 +223,8 @@ def create_diary(
     for i in range(total_people):
 
         proc_people = syspop_data.iloc[i]
-        if print_log:
-            if i % 5000 == 0:
-                logger.info(
+    if print_log and i % 5000 == 0:
+        logger.info(
                     f"Processing [{i}/{total_people}]x{ncpu}: {100.0 * round(i/total_people, 2)}x{ncpu} %"
                 )
 
@@ -358,7 +359,7 @@ def create_diary_single_person_llm(
 def quality_check_diary(
     synpop_data: DataFrame,
     diary_data: DataFrame,
-    diary_to_check: list = ["school"],
+    diary_to_check: list | None = None,
 ) -> DataFrame:
     """
     Performs a quality check on generated diaries. If an agent's diary indicates
@@ -381,6 +382,9 @@ def quality_check_diary(
         DataFrame: The `diary_data` DataFrame with corrected diary entries.
     """
 
+    if diary_to_check is None:
+        diary_to_check = ["school"]
+
     def _check_diary(proc_people_diary: DataFrame, default_place: str = "household"):
 
         proc_people_id = proc_people_diary["id"]
@@ -389,13 +393,11 @@ def quality_check_diary(
         for proc_hr in range(24):
             activity_type = proc_people_diary.iloc[proc_hr]
             # Check if the activity type is one that needs validation (e.g., "school")
-            if activity_type in diary_to_check:
-                # If the agent is supposed to be at this activity type,
-                # but doesn't have a specific instance of it assigned in synpop_data
-                # (e.g., at "school" but proc_people_attr["school"] is None),
-                # then change the activity to the default_place (e.g., "household").
-                if proc_people_attr.get(activity_type) is None:
-                    proc_people_diary.at[proc_hr] = default_place
+            if (
+                activity_type in diary_to_check
+                and proc_people_attr.get(activity_type) is None
+            ):
+                proc_people_diary.at[proc_hr] = default_place
         return proc_people_diary
 
     return diary_data.apply(_check_diary, axis=1)
@@ -440,12 +442,16 @@ def map_loc_to_diary(output_dir: str):
 
     def _match_person_diary(
         proc_people: DataFrame,
-        known_missing_locs: list = ["gym", "others", "outdoor"],
-        proc_diray_mapping: dict = {  # Maps diary types to synpop_data column names
-            "kindergarten": "school", # e.g., diary "kindergarten" maps to "school" column
-            "company": "employer"     # diary "company" maps to "employer" column
-        }
+        known_missing_locs: list | None = None,
+        proc_diray_mapping: dict | None = None,
     ):
+        if known_missing_locs is None:
+            known_missing_locs = ["gym", "others", "outdoor"]
+        if proc_diray_mapping is None:
+            proc_diray_mapping = {
+                "kindergarten": "school",
+                "company": "employer",
+            }
         proc_people_id = proc_people["id"]
         proc_people_attr = synpop_data.loc[proc_people_id]
 
@@ -467,7 +473,7 @@ def map_loc_to_diary(output_dir: str):
                 if proc_diray in known_missing_locs:
                     proc_people_attr_value = None
                 else:
-                    raise Exception(
+                    raise KeyError(
                         f"Not able to find {proc_diray} in the person attribute ..."
                     )
                 # proc_people_attr_value = numpy_choice(

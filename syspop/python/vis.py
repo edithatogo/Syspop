@@ -356,8 +356,7 @@ def plot_location_timeseries_charts(output_dir: str, location_counts: dict[str, 
             during that hour.
     """
 
-    for proc_loc in location_counts:
-        proc_data = location_counts[proc_loc]
+    for proc_loc, proc_data in location_counts.items():
         # Create lists for the plot
         hours = list(proc_data.keys())
         people = list(proc_data.values())
