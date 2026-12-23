@@ -8,7 +8,8 @@
   - [x] Scaffold Cargo workspace with `crates/syspop-core` and wire `rust-audit.yml` in `.github/workflows/rust-maintenance.yml`.
   - [x] Implement `household`, `school`, `work`, `shared_space`, `address`, `diary`, and `graph_projection_v1` with enforced `graphrag_index_eligible` CARE/privacy gate.
 - [ ] **Slice 3 — Thin Bindings & Stage A Parity:**
-  - [ ] Add thin `pyo3`/`maturin` Python bindings, optional `extendr` R bindings, and Arrow C Data Interface (`arrow-ffi`) interop.
+  - [x] Add thin `pyo3`/`maturin` Python bindings (`crates/syspop-python`, JSON transport only).
+  - [ ] Add optional `extendr` R bindings and Arrow C Data Interface (`arrow-ffi`) interop.
   - [ ] Record passing Stage A parity receipts against legacy `syspop/python/*.py` and `syspop/r/*.R`.
 - [ ] **Slice 4 — Stage B Retirement, Environment Consolidation & Frontier:**
   - [ ] Retire duplicated Python/R solver logic after Stage A parity receipts pass.
