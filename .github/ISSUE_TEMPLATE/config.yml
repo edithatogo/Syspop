@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/edithatogo/.github/blob/main/SECURITY.md
+    about: Please report security issues privately rather than opening a public issue.
