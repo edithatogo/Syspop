@@ -33,10 +33,13 @@ syspop = "syspop.syspop:create"
 
 [tool.poetry.group.dev.dependencies]
 ruff = "*"
-mypy = "*"
+ty = "*"
 bandit = "*"
 vulture = "*"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.ty.rules]
+unresolved-import = "ignore"

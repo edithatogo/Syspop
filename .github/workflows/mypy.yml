@@ -1,4 +1,4 @@
-name: MyPy Type Checking
+name: ty Type Checking
 
 on:
   push:
@@ -29,5 +29,5 @@ jobs:
         pixi-version: latest # Or specify a version
     - name: Install dependencies with UV (via Pixi)
       run: pixi install # Pixi can be configured to use UV
-    - name: Run MyPy
+    - name: Run ty
       run: pixi run test

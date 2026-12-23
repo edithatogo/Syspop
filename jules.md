@@ -8,7 +8,7 @@ I have performed the following actions to set up your `Syspop` fork:
 
 1.  **Forked Repository:** Your `Syspop` repository (`https://github.com/edithatogo/Syspop`) is now correctly configured as the `origin` remote for your local `syspop` submodule.
 2.  **Ruff Linting:** A GitHub Actions workflow (`.github/workflows/ruff.yml`) has been added to automatically run `Ruff` linting on pushes and pull requests to your `main` branch. This ensures code style and quality.
-3.  **MyPy Type Checking:** A GitHub Actions workflow (`.github/workflows/mypy.yml`) has been added to automatically run `MyPy` type checking on pushes and pull requests to your `main` branch. This helps ensure type correctness.
+3.  **ty Type Checking:** A GitHub Actions workflow (`.github/workflows/mypy.yml`) has been added to automatically run `ty` type checking on pushes and pull requests to your `main` branch. This helps ensure type correctness.
 4.  **Pull Request to Upstream:** A pull request (`https://github.com/jzanetti/Syspop/pull/23`) has been created from your `ruff-fixes-pr-2` branch to the original `jzanetti/Syspop` repository, proposing the Ruff formatting and linting fixes.
 
 ## Working with Your Syspop Fork
@@ -46,10 +46,10 @@ Before pushing, you can run Ruff and MyPy locally to catch issues early:
 
 ```bash
 # From the syspop directory
-pip install ruff mypy
+pip install ruff ty
 ruff check . --fix
 ruff format .
-mypy syspop/python/ syspop/etc/scripts_nz/
+ty check syspop/ etc/scripts_nz/
 ```
 
 This setup should streamline your development workflow for the `Syspop` library. Feel free to ask if you have more questions!
