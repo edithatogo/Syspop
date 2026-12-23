@@ -3,7 +3,12 @@ from numpy import argmin
 from pandas import DataFrame
 from scipy.spatial.distance import cdist
 
-from funcs.preproc import _read_original_csv, _read_raw_hospital, _read_raw_kindergarten, _read_raw_schools
+from funcs.preproc import (
+    _read_original_csv,
+    _read_raw_hospital,
+    _read_raw_kindergarten,
+    _read_raw_schools,
+)
 from funcs.utils import haversine_distance
 
 

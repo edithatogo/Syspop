@@ -96,17 +96,13 @@ for diary_type in all_diary_types:
     cur_lat_min = merged_df.latitude.min() - 0.05
     cur_lat_max = merged_df.latitude.max() + 0.05
 
-    if cur_lon_min > lon_min:
-        lon_min = cur_lon_min
+    lon_min = max(lon_min, cur_lon_min)
 
-    if cur_lon_max < lon_max:
-        lon_max = cur_lon_max
+    lon_max = min(lon_max, cur_lon_max)
 
-    if cur_lat_min > lat_min:
-        lat_min = cur_lat_min
+    lat_min = max(lat_min, cur_lat_min)
 
-    if cur_lat_max < lat_max:
-        lat_max = cur_lat_max
+    lat_max = min(lat_max, cur_lat_max)
 
     print(lon_min, lon_max, lat_min, lat_max)
     # ax.set_extent([lon_min, lon_max, lat_min, lat_max])

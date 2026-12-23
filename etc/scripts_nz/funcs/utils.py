@@ -1,8 +1,8 @@
-from shapely.geometry import Point
 from copy import deepcopy
 
 from numpy import arctan2, cos, nan, radians, sin, sqrt
 from pandas import DataFrame, read_csv, read_excel
+from shapely.geometry import Point
 from shapely.wkt import loads as wkt_loads
 from yaml import safe_load
 

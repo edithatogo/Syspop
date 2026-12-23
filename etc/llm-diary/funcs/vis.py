@@ -46,7 +46,7 @@ def plot_diary_percentage(
     )
 
     def to_percentage(y, _):
-        return "{:.0%}".format(y)
+        return f"{y:.0%}"
 
     # Apply percentage formatting to y-axis ticks
     formatter = FuncFormatter(to_percentage)

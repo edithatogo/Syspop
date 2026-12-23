@@ -40,8 +40,7 @@ def create_school(school_data: DataFrame, max_student_num: int = 30) -> DataFram
         longitude = row["longitude"]
         max_students = row["max_students"]
 
-        if max_students < max_student_num:
-            max_students = max_student_num
+        max_students = max(max_students, max_student_num)
 
         name = f"{sector}_{str(uuid4())[:6]}"
         schools.append({

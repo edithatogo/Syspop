@@ -1,10 +1,8 @@
 from collections import Counter as collections_counter
-from collections import Counter as collections_counter
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from logging import getLogger
 from os.path import join
-from typing import Optional
 
 import numpy
 from numpy import array as numpy_array
@@ -42,7 +40,7 @@ def _get_updated_weight(target_value: int, target_weight: dict):
 
 def create_diary_single_person(
     ref_time: datetime = datetime(1970, 1, 1, 0),
-    time_var: Optional[numpy.ndarray] = numpy_normal(0.0, 1.5, 100),
+    time_var: numpy.ndarray | None = numpy_normal(0.0, 1.5, 100),
     activities: dict = DIARY_CFG["default"],
 ) -> dict:
     """
