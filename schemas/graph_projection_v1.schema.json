@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/edithatogo/Syspop/main/schemas/graph_projection_v1.schema.json",
+  "title": "syspop.graph_projection.v1",
+  "description": "Deterministic node/edge Parquet graph projection emitted by syspop-core. graphrag_index_eligible may only be true for Gold/Platinum-cleared aggregate graphs with public_promotion_hold == false and zero unit-record agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "medallion_layer",
+    "epistemic_class",
+    "upstream_population_sha256",
+    "nodes_parquet_path",
+    "edges_parquet_path",
+    "node_types",
+    "edge_types",
+    "suppressed_excluded",
+    "public_promotion_hold",
+    "graphrag_index_eligible",
+    "output_sha256"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "medallion_layer": { "type": "string", "enum": ["silver", "gold"] },
+    "epistemic_class": { "type": "string", "const": "modelled_scenario" },
+    "upstream_population_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nodes_parquet_path": { "type": "string", "minLength": 1 },
+    "edges_parquet_path": { "type": "string", "minLength": 1 },
+    "provenance_jsonld_path": { "type": ["string", "null"] },
+    "node_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "edge_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "suppressed_excluded": { "type": "boolean", "const": true },
+    "public_promotion_hold": { "type": "boolean" },
+    "graphrag_index_eligible": { "type": "boolean" },
+    "output_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

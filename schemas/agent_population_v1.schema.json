@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": [
     "schema_version",
+    "medallion_layer",
     "epistemic_class",
     "upstream_cohort_sha256",
     "seed",
@@ -19,6 +20,7 @@
   ],
   "properties": {
     "schema_version": { "type": "integer", "const": 1 },
+    "medallion_layer": { "type": "string", "const": "silver" },
     "epistemic_class": { "type": "string", "const": "modelled_scenario" },
     "upstream_cohort_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "seed": { "type": "integer", "minimum": 0 },

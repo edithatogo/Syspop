@@ -45,6 +45,28 @@ flowchart TD
   `shared_space`, `address`), `output_sha256`, `public_promotion_hold`, and
   `arrow_payload_path`.
 - **`schemas/activity_diary_v1.schema.json` (`syspop.activity_diary.v1`):**
-  Records `upstream_population_sha256`, `seed`, `agent_count`,
-  `time_step_minutes`, `horizon_hours`, `output_sha256`, and
+  Records `medallion_layer: "silver"`, `upstream_population_sha256`, `seed`,
+  `agent_count`, `time_step_minutes`, `horizon_hours`, `output_sha256`, and
   `arrow_payload_path`.
+- **`schemas/graph_projection_v1.schema.json` (`syspop.graph_projection.v1`):**
+  Deterministic `nodes.parquet` + `edges.parquet` (+ optional PROV-O JSON-LD)
+  projection for zero-copy DuckDB/`petgraph`/Polars/RDFLib queries with hard
+  `suppressed_excluded: true`, `public_promotion_hold`, and
+  `graphrag_index_eligible` gates.
+
+## Medallion & Read-Only Hybrid GraphRAG Boundary
+- **3-tier Medallion:** `Syspop` emits `Silver` outputs (`Bronze` → `Silver` → `Gold`; Platinum remains conceptual only).
+- **Hybrid GraphRAG:** Lives strictly downstream in a separate, read-only Gold/Platinum consumer (e.g. alongside `align`) — never inside `syspop-core`. Only aggregate, cleared graphs with `public_promotion_hold == false` and `suppressed_excluded == true` may set `graphrag_index_eligible: true`.
+
+```mermaid
+flowchart TD
+    S["Syspop (Silver: agent_population_v1 + activity_diary_v1)"] --> GP["graph_projection_v1 (nodes.parquet + edges.parquet + JSON-LD)"]
+    GP --> Q["Zero-Copy Queries (DuckDB / petgraph / Polars / RDFLib)"]
+    GP -->|"only Gold/Platinum, hold=false, no unit records"| GR["Read-Only Hybrid GraphRAG (align)"]
+```
+
+## Frontier & Beyond-Frontier Roadmap (Reuse-First)
+1. **IPU Household-Person Coupling:** consume joint household/person cohorts from `populate`.
+2. **Longitudinal Lifecourse & Disaster Displacement:** feed `activity_diary_v1` into `kairos` (`kairo-ecs-des`) and `innovate` (`specs/ecosystem/lifecourse`).
+3. **Time-Varying Multi-Layer Contact & Percolation Graphs:** join `power`/`backhaul`/`road` layers with `Syspop` diaries via `graph_projection_v1`.
+4. **Zero-Copy Arrow C Data Interface:** expose `kairo-ecs-arrow-ffi`, `DuckDB-Wasm`, and `PMTiles` interoperability without copying tables.
