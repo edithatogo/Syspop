@@ -175,7 +175,7 @@ def place_agent_to_income(income_data: DataFrame, agent: Series) -> Series:
             ((agent.age >= income_data["age1"]) & (agent.age <= income_data["age2"]) )]
 
         if len(proc_income_data) > 1:
-            raise Exception("Income data decoding error ...")
+            raise ValueError("Income data decoding error ...")
 
         if len(proc_income_data) == 0:
             selected_income = "Unknown"

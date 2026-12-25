@@ -327,7 +327,7 @@ def create(
     household_data.to_parquet(join(output_dir, "household_data.parquet"), index=False)
     employer_data.to_parquet(join(output_dir, "employer_data.parquet"), index=False)
     school_data.to_parquet(join(output_dir, "school_data.parquet"), index=False)
-    for shared_space_name in shared_space_data:
-        shared_space_data[shared_space_name].to_parquet(
+    for shared_space_name, df in shared_space_data.items():
+        df.to_parquet(
             join(output_dir, f"{shared_space_name}_data.parquet"), index=False
         )
