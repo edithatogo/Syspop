@@ -2,8 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rand::seq::IndexedRandom;
-use rand::SeedableRng;
+use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -136,6 +135,26 @@ fn sha256_hex(bytes: &[u8]) -> String {
     format!("{:x}", hasher.finalize())
 }
 
+// Keep the existing global facility choice semantics, but remove exhausted
+// candidates. Capacity is a count of assigned synthetic agents, not a diary
+// occupancy or real-world service demand estimate.
+fn assign_facility(
+    candidates: &mut Vec<(&Facility, usize)>,
+    rng: &mut ChaCha8Rng,
+) -> Option<String> {
+    if candidates.is_empty() {
+        return None;
+    }
+    let index = rng.random_range(0..candidates.len());
+    let (facility, remaining) = &mut candidates[index];
+    let id = facility.facility_id.clone();
+    *remaining -= 1;
+    if *remaining == 0 {
+        candidates.remove(index);
+    }
+    Some(id)
+}
+
 /// Deterministically assign households, schools, workplaces, shared spaces, and synthetic addresses.
 pub fn build_agent_population(
     input: &CohortInput,
@@ -150,36 +169,48 @@ pub fn build_agent_population(
         return Err(SyspopError::InvalidHouseholdSize(household_size));
     }
 
-    let schools: Vec<&Facility> = facilities.iter().filter(|f| f.kind == "school").collect();
-    let works: Vec<&Facility> = facilities.iter().filter(|f| f.kind == "work").collect();
-    let shared: Vec<&Facility> = facilities
+    let mut schools: Vec<_> = facilities
         .iter()
-        .filter(|f| f.kind == "shared_space")
+        .filter(|f| f.kind == "school" && f.capacity > 0)
+        .map(|f| (f, f.capacity))
+        .collect();
+    let mut works: Vec<_> = facilities
+        .iter()
+        .filter(|f| f.kind == "work" && f.capacity > 0)
+        .map(|f| (f, f.capacity))
+        .collect();
+    let mut shared: Vec<_> = facilities
+        .iter()
+        .filter(|f| f.kind == "shared_space" && f.capacity > 0)
+        .map(|f| (f, f.capacity))
         .collect();
 
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
     let mut agents = Vec::new();
     let mut household_ids = BTreeSet::new();
     let mut next_id = 0u64;
+    let mut area_counts: BTreeMap<&str, u64> = BTreeMap::new();
 
     for stratum in &input.strata {
-        for i in 0..stratum.count {
-            let hh_idx = i / household_size as u64;
+        let area_count = area_counts.entry(stratum.area_id.as_str()).or_default();
+        for _ in 0..stratum.count {
+            let hh_idx = *area_count / household_size as u64;
+            *area_count += 1;
             let household_id = format!("hh:{}:{hh_idx}", stratum.area_id);
             let address_id = format!("addr:{}:{hh_idx}", stratum.area_id);
             household_ids.insert(household_id.clone());
 
             let school_id = if stratum.age_group == "child" {
-                schools.choose(&mut rng).map(|f| f.facility_id.clone())
+                assign_facility(&mut schools, &mut rng)
             } else {
                 None
             };
             let workplace_id = if stratum.age_group == "adult" {
-                works.choose(&mut rng).map(|f| f.facility_id.clone())
+                assign_facility(&mut works, &mut rng)
             } else {
                 None
             };
-            let shared_space_id = shared.choose(&mut rng).map(|f| f.facility_id.clone());
+            let shared_space_id = assign_facility(&mut shared, &mut rng);
 
             agents.push(SyntheticAgent {
                 agent_id: next_id,
