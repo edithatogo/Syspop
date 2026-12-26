@@ -119,14 +119,14 @@ def load_llm_diary(data_dir: str = NZ_DATA_DEFAULT) -> dict:
               depends on how it was originally created and saved.
     """
     with open(f"{data_dir}/llm_diary.pickle", "rb") as fid:
-        llm_diary_data = pickle_load(fid)
+        llm_diary_data = pickle_load(fid)  # nosec B301
     return llm_diary_data
 
 
 # Restricted unpickling for the local LLM diary file: only plain data
 # containers and scalar/date types may be constructed, so a tampered
 # pickle cannot execute arbitrary code (bandit B301).
-from pickle import Unpickler as _Unpickler
+from pickle import Unpickler as _Unpickler  # nosec B403
 
 
 class _RestrictedUnpickler(_Unpickler):
@@ -155,3 +155,4 @@ class _RestrictedUnpickler(_Unpickler):
 
 def pickle_load(fid):  # noqa: F811 - replaces the raw pickle.load import
     return _RestrictedUnpickler(fid).load()  # nosec B301
+  # nosec B403 - restricted unpickler below
