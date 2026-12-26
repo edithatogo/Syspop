@@ -1,11 +1,44 @@
 from os.path import exists, join
-from pickle import load as pickle_load
+
+# Restricted unpickling for the local LLM diary file: only plain data
+# containers and scalar/date types may be constructed, so a tampered
+# pickle cannot execute arbitrary code (bandit B301). The raw Unpickler
+# is only ever used through _RestrictedUnpickler below.
+from pickle import Unpickler as _Unpickler  # nosec B403
 from typing import Any
 
 from numpy.random import choice
 from pandas import DataFrame, read_parquet
 
 from syspop.python import NZ_DATA_DEFAULT
+
+
+class _RestrictedUnpickler(_Unpickler):
+    _ALLOWED = {
+        ("builtins", name)
+        for name in (
+            "dict", "list", "tuple", "set", "frozenset", "str", "int",
+            "float", "bool", "complex", "bytes", "bytearray",
+        )
+    } | {
+        ("collections", "OrderedDict"),
+        ("collections", "Counter"),
+        ("collections", "defaultdict"),
+        ("datetime", "date"),
+        ("datetime", "datetime"),
+        ("datetime", "time"),
+        ("datetime", "timedelta"),
+        ("decimal", "Decimal"),
+    }
+
+    def find_class(self, module, name):
+        if (module, name) not in self._ALLOWED:
+            raise ValueError(f"forbidden pickle global: {module}.{name}")
+        return super().find_class(module, name)
+
+
+def _load_restricted_pickle(fid):
+    return _RestrictedUnpickler(fid).load()  # nosec B301
 
 
 def new_zealand(
@@ -119,40 +152,5 @@ def load_llm_diary(data_dir: str = NZ_DATA_DEFAULT) -> dict:
               depends on how it was originally created and saved.
     """
     with open(f"{data_dir}/llm_diary.pickle", "rb") as fid:
-        llm_diary_data = pickle_load(fid)  # nosec B301
+        llm_diary_data = _load_restricted_pickle(fid)
     return llm_diary_data
-
-
-# Restricted unpickling for the local LLM diary file: only plain data
-# containers and scalar/date types may be constructed, so a tampered
-# pickle cannot execute arbitrary code (bandit B301).
-from pickle import Unpickler as _Unpickler  # nosec B403
-
-
-class _RestrictedUnpickler(_Unpickler):
-    _ALLOWED = {
-        ("builtins", name)
-        for name in (
-            "dict", "list", "tuple", "set", "frozenset", "str", "int",
-            "float", "bool", "complex", "bytes", "bytearray",
-        )
-    } | {
-        ("collections", "OrderedDict"),
-        ("collections", "Counter"),
-        ("collections", "defaultdict"),
-        ("datetime", "date"),
-        ("datetime", "datetime"),
-        ("datetime", "time"),
-        ("datetime", "timedelta"),
-        ("decimal", "Decimal"),
-    }
-
-    def find_class(self, module, name):
-        if (module, name) not in self._ALLOWED:
-            raise ValueError(f"forbidden pickle global: {module}.{name}")
-        return super().find_class(module, name)
-
-
-def pickle_load(fid):  # noqa: F811 - replaces the raw pickle.load import
-    return _RestrictedUnpickler(fid).load()  # nosec B301
-  # nosec B403 - restricted unpickler below
