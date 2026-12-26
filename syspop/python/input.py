@@ -121,3 +121,37 @@ def load_llm_diary(data_dir: str = NZ_DATA_DEFAULT) -> dict:
     with open(f"{data_dir}/llm_diary.pickle", "rb") as fid:
         llm_diary_data = pickle_load(fid)
     return llm_diary_data
+
+
+# Restricted unpickling for the local LLM diary file: only plain data
+# containers and scalar/date types may be constructed, so a tampered
+# pickle cannot execute arbitrary code (bandit B301).
+from pickle import Unpickler as _Unpickler
+
+
+class _RestrictedUnpickler(_Unpickler):
+    _ALLOWED = {
+        ("builtins", name)
+        for name in (
+            "dict", "list", "tuple", "set", "frozenset", "str", "int",
+            "float", "bool", "complex", "bytes", "bytearray",
+        )
+    } | {
+        ("collections", "OrderedDict"),
+        ("collections", "Counter"),
+        ("collections", "defaultdict"),
+        ("datetime", "date"),
+        ("datetime", "datetime"),
+        ("datetime", "time"),
+        ("datetime", "timedelta"),
+        ("decimal", "Decimal"),
+    }
+
+    def find_class(self, module, name):
+        if (module, name) not in self._ALLOWED:
+            raise ValueError(f"forbidden pickle global: {module}.{name}")
+        return super().find_class(module, name)
+
+
+def pickle_load(fid):  # noqa: F811 - replaces the raw pickle.load import
+    return _RestrictedUnpickler(fid).load()  # nosec B301
